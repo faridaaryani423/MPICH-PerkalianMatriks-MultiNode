@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  # Master node (orchestrator)
+  mpi-master:
+    build: .
+    container_name: mpi-master
+    hostname: mpi-master
+    networks:
+      mpi-net:
+        ipv4_address: 192.168.10.10
+    volumes:
+      - mpi-shared:/home/mpiuser/mpi_work
+    environment:
+      - MPI_ROLE=master
+    stdin_open: true
+    tty: true
+
+  # Worker node 1
+  mpi-worker1:
+    build: .
+    container_name: mpi-worker1
+    hostname: mpi-worker1
+    networks:
+      mpi-net:
+        ipv4_address: 192.168.10.11
+    volumes:
+      - mpi-shared:/home/mpiuser/mpi_work
+    environment:
+      - MPI_ROLE=worker
+
+  # Worker node 2
+  mpi-worker2:
+    build: .
+    container_name: mpi-worker2
+    hostname: mpi-worker2
+    networks:
+      mpi-net:
+        ipv4_address: 192.168.10.12
+    volumes:
+      - mpi-shared:/home/mpiuser/mpi_work
+    environment:
+      - MPI_ROLE=worker
+
+  # Worker node 3
+  mpi-worker3:
+    build: .
+    container_name: mpi-worker3
+    hostname: mpi-worker3
+    networks:
+      mpi-net:
+        ipv4_address: 192.168.10.13
+    volumes:
+      - mpi-shared:/home/mpiuser/mpi_work
+    environment:
+      - MPI_ROLE=worker
+
+  # Worker node 4
+  mpi-worker4:
+    build: .
+    container_name: mpi-worker4
+    hostname: mpi-worker4
+    networks:
+      mpi-net:
+        ipv4_address: 192.168.10.14
+    volumes:
+      - mpi-shared:/home/mpiuser/mpi_work
+    environment:
+      - MPI_ROLE=worker
+
+  # Worker node 5
+  mpi-worker5:
+    build: .
+    container_name: mpi-worker5
+    hostname: mpi-worker5
+    networks:
+      mpi-net:
+        ipv4_address: 192.168.10.15
+    volumes:
+      - mpi-shared:/home/mpiuser/mpi_work
+    environment:
+      - MPI_ROLE=worker
+
+networks:
+  mpi-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.10.0/24
+
+volumes:
+  mpi-shared:
+    driver: local
